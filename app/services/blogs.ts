@@ -1,57 +1,35 @@
-export type Blog = {
-  id: number
-  title: string
-  author: string
-  url: string
-  likes: number
+import { desc, eq, ilike, sql } from "drizzle-orm"
+import { db } from "../../db"
+import { blogs } from "../../db/schema"
+
+export const getBlogs = async (filter?: string) => {
+  return db.query.blogs.findMany({
+    where: filter ? ilike(blogs.title, `%${filter}%`) : undefined,
+    orderBy: [desc(blogs.likes), blogs.id],
+  })
 }
 
-const blogs: Blog[] = [
-  {
-    id: 1,
-    title: "React patterns",
-    author: "Michael Chan",
-    url: "https://reactpatterns.com/",
-    likes: 7,
-  },
-  {
-    id: 2,
-    title: "Go To Statement Considered Harmful",
-    author: "Edsger W. Dijkstra",
-    url: "https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf",
-    likes: 5,
-  },
-  {
-    id: 3,
-    title: "Canonical string reduction",
-    author: "Edsger W. Dijkstra",
-    url: "https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html",
-    likes: 12,
-  },
-]
+export const getBlogById = async (id: number) => {
+  return db.query.blogs.findFirst({
+    where: eq(blogs.id, id),
+  })
+}
 
-let nextId = 4
-
-export const getBlogs = (filter?: string) => {
-  const sorted = [...blogs].sort((a, b) => b.likes - a.likes)
-  if (!filter) {
-    return sorted
+export const addBlog = async (title: string, author: string, url: string) => {
+  // hasta que haya login, el blog se asigna a un usuario cualquiera
+  const user = await db.query.users.findFirst({
+    orderBy: sql`RANDOM()`,
+  })
+  if (!user) {
+    throw new Error("There are no users in the database")
   }
-  const term = filter.toLowerCase()
-  return sorted.filter((blog) => blog.title.toLowerCase().includes(term))
+
+  await db.insert(blogs).values({ title, author, url, userId: user.id })
 }
 
-export const getBlogById = (id: number) => {
-  return blogs.find((blog) => blog.id === id)
-}
-
-export const addBlog = (title: string, author: string, url: string) => {
-  blogs.push({ id: nextId++, title, author, url, likes: 0 })
-}
-
-export const likeBlog = (id: number) => {
-  const blog = blogs.find((blog) => blog.id === id)
-  if (blog) {
-    blog.likes += 1
-  }
+export const likeBlog = async (id: number) => {
+  await db
+    .update(blogs)
+    .set({ likes: sql`${blogs.likes} + 1` })
+    .where(eq(blogs.id, id))
 }
