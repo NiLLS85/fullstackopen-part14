@@ -1,0 +1,17 @@
+import { auth } from "@/auth"
+import { eq } from "drizzle-orm"
+import { db } from "@/db"
+import { users } from "@/db/schema"
+
+export const getCurrentUser = async () => {
+  const session = await auth()
+  if (!session?.user?.email) {
+    return null
+  }
+
+  // el username está guardado en el campo email de la sesión
+  const user = await db.query.users.findFirst({
+    where: eq(users.username, session.user.email),
+  })
+  return user ?? null
+}

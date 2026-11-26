@@ -1,5 +1,6 @@
 import { drizzle as drizzleNeon, NeonHttpDatabase } from "drizzle-orm/neon-http"
 import { drizzle as drizzlePostgres } from "drizzle-orm/postgres-js"
+import postgres from "postgres"
 import * as schema from "./schema"
 
 const url = process.env.DATABASE_URL ?? ""
@@ -11,6 +12,6 @@ const useNeon = url.includes("neon.tech")
 
 export const db: NeonHttpDatabase<typeof schema> = useNeon
   ? drizzleNeon(url, { schema })
-  : (drizzlePostgres(url, { schema }) as unknown as NeonHttpDatabase<
+  : (drizzlePostgres(postgres(url), { schema }) as unknown as NeonHttpDatabase<
       typeof schema
     >)

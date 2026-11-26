@@ -1,6 +1,6 @@
 import { desc, eq, ilike, sql } from "drizzle-orm"
-import { db } from "../../db"
-import { blogs } from "../../db/schema"
+import { db } from "@/db"
+import { blogs } from "@/db/schema"
 
 export const getBlogs = async (filter?: string) => {
   return db.query.blogs.findMany({
@@ -15,16 +15,13 @@ export const getBlogById = async (id: number) => {
   })
 }
 
-export const addBlog = async (title: string, author: string, url: string) => {
-  // hasta que haya login, el blog se asigna a un usuario cualquiera
-  const user = await db.query.users.findFirst({
-    orderBy: sql`RANDOM()`,
-  })
-  if (!user) {
-    throw new Error("There are no users in the database")
-  }
-
-  await db.insert(blogs).values({ title, author, url, userId: user.id })
+export const addBlog = async (
+  title: string,
+  author: string,
+  url: string,
+  userId: number,
+) => {
+  await db.insert(blogs).values({ title, author, url, userId })
 }
 
 export const likeBlog = async (id: number) => {
