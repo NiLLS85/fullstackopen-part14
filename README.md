@@ -42,6 +42,12 @@ Son las pruebas oficiales del curso ([next-js-tests](https://github.com/fullstac
 - En GitHub Actions las lanza el workflow `.github/workflows/playwright.yml` en cada *push*. En vez de una base de datos de Neon con secretos del repositorio (como propone el README de las pruebas), el workflow levanta un PostgreSQL desechable como servicio y crea las tablas con `drizzle-kit push`, así que no hace falta configurar nada.
 - Las rutas `DELETE /api/testing/reset` y `POST /api/testing/users` solo funcionan fuera de producción (en producción responden 403). Las usan las pruebas para vaciar la base de datos y crear usuarios.
 
+## Despliegue en Vercel
+
+El proyecto se importa en Vercel desde GitHub. La base de datos de producción es Neon, conectada desde la pestaña Storage del proyecto (Vercel añade sola la variable `DATABASE_URL`). Además hay que poner `AUTH_SECRET` en Settings > Environment Variables.
+
+Vercel usa el script `vercel-build` (`drizzle-kit migrate && next build`), así que las migraciones se aplican solas en cada despliegue.
+
 ## Base de datos
 
 En Vercel la base de datos es Neon y se usa su driver por HTTP (`drizzle-orm/neon-http`), como en el material del curso. Para trabajar en local con un PostgreSQL normal (por ejemplo en Docker), `db/index.ts` usa el driver `postgres` cuando la dirección no es de Neon.
