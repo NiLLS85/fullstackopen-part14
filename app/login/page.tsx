@@ -3,9 +3,11 @@
 import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
+import { useNotification } from "../components/NotificationContext"
 
 export default function LoginPage() {
   const router = useRouter()
+  const { showNotification } = useNotification()
   const [error, setError] = useState("")
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -21,29 +23,53 @@ export default function LoginPage() {
     if (result?.error) {
       setError("Invalid username or password")
     } else {
+      showNotification("logged in successfully")
       router.push("/")
       router.refresh()
     }
   }
 
   return (
-    <div>
-      <h2>Login</h2>
-      {error && (
-        <p style={{ color: "red" }} data-testid="error-message">
-          {error}
-        </p>
-      )}
-      <form onSubmit={handleSubmit}>
+    <div className="page max-w-md">
+      <h2 className="page-title">Login</h2>
+      <form onSubmit={handleSubmit} className="card space-y-4">
+        {error && (
+          <p
+            className="bg-red-50 text-red-700 border border-red-300 rounded px-3 py-2"
+            data-testid="error-message"
+          >
+            {error}
+          </p>
+        )}
         <div>
-          <label htmlFor="username">Username</label>
-          <input id="username" type="text" name="username" required />
+          <label htmlFor="username" className="label">
+            Username
+          </label>
+          <input
+            id="username"
+            type="text"
+            name="username"
+            required
+            className="input"
+          />
         </div>
         <div>
-          <label htmlFor="password">Password</label>
-          <input id="password" type="password" name="password" required />
+          <label htmlFor="password" className="label">
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            required
+            className="input"
+          />
         </div>
-        <button type="submit" data-testid="login-button">
+        <button
+          type="submit"
+          data-testid="login-button"
+          className="btn-primary w-full"
+        >
           Login
         </button>
       </form>

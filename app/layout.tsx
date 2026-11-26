@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import "./globals.css"
 import AuthSessionProvider from "./components/SessionProvider"
 import NavBar from "./components/NavBar"
+import { NotificationProvider } from "./components/NotificationContext"
+import Notification from "./components/Notification"
 
 export const metadata: Metadata = {
   title: "Blog app",
@@ -15,10 +17,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className="min-h-screen bg-background text-foreground">
         <AuthSessionProvider>
-          <NavBar />
-          <main>{children}</main>
+          <NotificationProvider>
+            <NavBar />
+            <Notification />
+            <main>{children}</main>
+          </NotificationProvider>
         </AuthSessionProvider>
       </body>
     </html>

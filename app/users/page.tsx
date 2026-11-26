@@ -8,12 +8,14 @@ const Users = async () => {
   const users = await getUsers()
 
   return (
-    <div>
-      <h2>Users</h2>
-      <ul data-testid="users-list">
+    <div className="page">
+      <h2 className="page-title">Users</h2>
+      <ul data-testid="users-list" className="space-y-2">
         {users.map((user) => (
-          <li key={user.id}>
-            <Link href={`/users/${user.username}`}>{user.name}</Link>
+          <li key={user.id} className="card py-3">
+            <Link href={`/users/${user.username}`} className="link">
+              {user.name}
+            </Link>
           </li>
         ))}
       </ul>

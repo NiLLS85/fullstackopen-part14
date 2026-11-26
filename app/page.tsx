@@ -1,10 +1,13 @@
 const Home = () => {
   return (
-    <div>
-      <h2>Blog app</h2>
+    <div className="page">
+      <h2 className="page-title">Blog app</h2>
       <p>
         Exercises of{" "}
-        <a href="https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-nextjs">
+        <a
+          href="https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-nextjs"
+          className="link"
+        >
           Full Stack Open: Next.js
         </a>
       </p>

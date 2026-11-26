@@ -6,6 +6,7 @@ import { addBlog, likeBlog } from "../services/blogs"
 import { getCurrentUser } from "../services/session"
 
 export type BlogFormState = {
+  success?: boolean
   errors: {
     title?: string
     author?: string
@@ -52,7 +53,8 @@ export const createBlog = async (
 
   revalidatePath("/blogs")
   revalidatePath("/users", "layout")
-  redirect("/blogs")
+  // la navegación la hace el cliente para poder enseñar la notificación
+  return { success: true, errors: {} }
 }
 
 export const likeBlogAction = async (formData: FormData) => {
