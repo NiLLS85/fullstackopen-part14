@@ -1,6 +1,6 @@
 import { desc, eq, ilike, sql } from "drizzle-orm"
 import { db } from "@/db"
-import { blogs } from "@/db/schema"
+import { blogs, readingList } from "@/db/schema"
 
 export const getBlogs = async (filter?: string) => {
   return db.query.blogs.findMany({
@@ -21,7 +21,14 @@ export const addBlog = async (
   url: string,
   userId: number,
 ) => {
-  await db.insert(blogs).values({ title, author, url, userId })
+  const [blog] = await db
+    .insert(blogs)
+    .values({ title, author, url, userId })
+    .returning({ id: blogs.id })
+
+  // el blog que añade un usuario va también a su lista de lectura
+  await db.insert(readingList).values({ userId, blogId: blog.id })
+  return blog
 }
 
 export const likeBlog = async (id: number) => {

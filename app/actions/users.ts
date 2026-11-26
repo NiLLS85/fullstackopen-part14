@@ -6,6 +6,8 @@ import bcrypt from "bcryptjs"
 import { eq } from "drizzle-orm"
 import { db } from "@/db"
 import { users } from "@/db/schema"
+import { createUser, setUserToken } from "../services/users"
+import { getCurrentUser } from "../services/session"
 
 export type RegisterState = {
   errors: {
@@ -58,8 +60,18 @@ export const registerUser = async (
   }
 
   const passwordHash = await bcrypt.hash(password, 10)
-  await db.insert(users).values({ username, name, passwordHash })
+  await createUser(username, name, passwordHash)
 
   revalidatePath("/users")
   redirect("/login")
+}
+
+export const generateToken = async () => {
+  const user = await getCurrentUser()
+  if (!user) {
+    redirect("/login")
+  }
+
+  await setUserToken(user.id, crypto.randomUUID())
+  revalidatePath("/me")
 }

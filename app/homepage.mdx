@@ -1,0 +1,23 @@
+# Blog app
+
+A small application for sharing and collecting interesting blog posts, built
+during the [Full Stack Open: Next.js](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-nextjs)
+course of the University of Helsinki.
+
+## What you can do
+
+- Browse the list of blogs, ordered by the number of likes, and search them by title
+- Open the page of a blog and give it a like
+- Create an account, log in and add new blogs
+- Keep a personal reading list and mark blogs as read
+- Generate a personal API token and use it to read your own data from `/api/me`
+
+## How it is built
+
+The app uses **Next.js** with the App Router, React Server Components and
+Server Actions. Data is stored in **PostgreSQL** through **Drizzle ORM**,
+authentication is done with **NextAuth.js** and the styling with **Tailwind CSS**.
+
+---
+
+This page is written in Markdown (MDX) and rendered as a static page.

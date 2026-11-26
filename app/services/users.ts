@@ -14,3 +14,25 @@ export const getUserWithBlogs = async (username: string) => {
     with: { blogs: true },
   })
 }
+
+export const getUserByToken = async (token: string) => {
+  return db.query.users.findFirst({
+    where: eq(users.token, token),
+  })
+}
+
+export const setUserToken = async (userId: number, token: string) => {
+  await db.update(users).set({ token }).where(eq(users.id, userId))
+}
+
+export const createUser = async (
+  username: string,
+  name: string,
+  passwordHash: string,
+) => {
+  const [user] = await db
+    .insert(users)
+    .values({ username, name, passwordHash })
+    .returning({ id: users.id, username: users.username, name: users.name })
+  return user
+}
