@@ -39,7 +39,7 @@ npm run build && npm start   # versión de producción (fuera de Vercel necesita
 Son las pruebas oficiales del curso ([next-js-tests](https://github.com/fullstack-hy2020/next-js-tests)), con Playwright, en `tests/`.
 
 - En local: crear `.env.test` con `DATABASE_URL` de una base de datos solo para pruebas, `NEXTAUTH_SECRET`, `NEXTAUTH_URL=http://localhost:3000` y `NODE_ENV=test`, y lanzar `npm run test:e2e`.
-- En GitHub Actions las lanza el workflow `.github/workflows/playwright.yml` en cada *push*. Usa los secretos del repositorio `DATABASE_URL` (una base de datos de Neon distinta de la de producción), `NEXTAUTH_SECRET` y `NEXTAUTH_URL`.
+- En GitHub Actions las lanza el workflow `.github/workflows/playwright.yml` en cada *push*. En vez de una base de datos de Neon con secretos del repositorio (como propone el README de las pruebas), el workflow levanta un PostgreSQL desechable como servicio y crea las tablas con `drizzle-kit push`, así que no hace falta configurar nada.
 - Las rutas `DELETE /api/testing/reset` y `POST /api/testing/users` solo funcionan fuera de producción (en producción responden 403). Las usan las pruebas para vaciar la base de datos y crear usuarios.
 
 ## Base de datos
