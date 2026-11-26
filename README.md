@@ -4,6 +4,8 @@ Ejercicios del curso [Full Stack Open: Next.js](https://courses.mooc.fi/org/uh-c
 
 Es la aplicación de blogs de las partes anteriores del curso, hecha otra vez con Next.js (App Router), React Server Components y Server Actions.
 
+**App publicada en Vercel:** <https://fullstackopen-part14-sand.vercel.app>
+
 ## Ejercicios por capítulo
 
 | Capítulo | Ejercicios | Contenido |
